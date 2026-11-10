@@ -295,8 +295,17 @@ UDEV  [100.3] remove   /devices/pci0000:00/usb2/2-3 (usb)\nACTION=remove\nSUBSYS
     #[test]
     fn the_monitor_restarts_with_backoff_and_forces_one_reevaluation_per_restart() {
         use std::os::unix::fs::PermissionsExt;
+        // Cleaned up by Drop, so a failing assertion (or a mutant) leaves nothing behind in /tmp.
+        struct Cleanup(std::path::PathBuf);
+        impl Drop for Cleanup {
+            fn drop(&mut self) {
+                let _ = std::fs::remove_file(self.0.join("udevadm"));
+                let _ = std::fs::remove_dir(&self.0);
+            }
+        }
         let dir = std::env::temp_dir().join(format!("cddc-test-{}-udev", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
+        let _cleanup = Cleanup(dir.clone());
         let bin = dir.join("udevadm");
         std::fs::write(
             &bin,
