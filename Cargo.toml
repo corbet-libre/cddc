@@ -1,0 +1,21 @@
+[package]
+name = "cddc"
+version = "0.1.0"
+edition = "2021"
+license = "FSL-1.1-ALv2"
+description = "DDC/CI sensor for displays: publishes which input each display shows, on events (desk suite, layer 1)"
+repository = "https://git.corbet.ch/corbet-fsl/cddc"
+
+[lib]
+name = "cddc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "cddc"
+path = "src/main.rs"
+
+[dependencies]
+futures-channel = "0.3.34"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+zbus = { version = "5", features = ["blocking-api"] }
