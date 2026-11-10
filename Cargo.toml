@@ -1,6 +1,6 @@
 [package]
 name = "cddc"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "FSL-1.1-ALv2"
 description = "DDC/CI sensor for displays: publishes which input each display shows, on events (desk suite, layer 1)"

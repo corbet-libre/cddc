@@ -44,6 +44,11 @@ impl InputReader for Ddcutil {
     fn read(&self, d: &DisplayCfg) -> Result<u8, ReadError> {
         let mut child = Command::new(&self.bin)
             .args([
+                // ddcutil's own syslog is not ours to flood: every failed read (the normal state of a machine whose
+                // port the monitor is not displaying) otherwise wrote thousands of diagnostic lines (lsof reports,
+                // stack traces) into the journal; measured on srv 2026-11-10: 43,592 lines in 50 minutes.
+                "--syslog",
+                "never",
                 "--model",
                 &d.ddc_model,
                 "--sn",
@@ -130,7 +135,7 @@ mod tests {
     fn selects_the_display_by_identity_and_reads_the_answer() {
         let (_d, bin) = script(
             "ok",
-            r#"[ "$*" = "--model DELL U4323QE --sn DPMH1P3 getvcp 60 --terse" ] || exit 3
+            r#"[ "$*" = "--syslog never --model DELL U4323QE --sn DPMH1P3 getvcp 60 --terse" ] || exit 3
 echo "VCP 60 SNC x12""#,
         );
         assert_eq!(reader(bin, 5000).read(&disp()), Ok(0x12));
