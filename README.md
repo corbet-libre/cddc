@@ -1,5 +1,9 @@
 # cddc
 
+<!-- ccid:security:begin (rendered by ccid render; do not edit by hand) -->
+**Security and dependencies:** kept up to date automatically (Renovate, with OSV vulnerability alerts); updates are merged when their tests pass. See the [security policy](SECURITY.md).
+<!-- ccid:security:end -->
+
 A DDC/CI sensor for displays. It publishes **which input each display shows** on the session bus, when that changes and
 only then. It is layer 1 of a small desk suite (cddc, ckvm, cwhr, cdsk): cddc senses, ckvm decides who owns a device,
 cwhr decides where the human is. Nothing in cddc names a desk or a host.
