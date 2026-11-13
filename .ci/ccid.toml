@@ -7,7 +7,7 @@ kind = "cargo"
 actions = ["fmt", "test", "clippy"]
 
 [render]
-render_schema = 2
+render_schema = 3
 
 [jobs.verify]
 scheduler = "forgejo"
