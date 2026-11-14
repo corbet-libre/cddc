@@ -2,7 +2,7 @@
 name = "cddc"
 version = "0.1.1"
 edition = "2021"
-license = "FSL-1.1-ALv2"
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
 description = "DDC/CI sensor for displays: publishes which input each display shows, on events (desk suite, layer 1)"
 repository = "https://git.corbet.ch/corbet-fsl/cddc"
 

@@ -73,4 +73,4 @@ is being used, and nothing needs it yet.
 `#![forbid(unsafe_code)]`; no network; reads one monitor feature; fail-safe is "unreadable", which consumers treat as
 "change nothing".
 
-License: FSL-1.1-ALv2, see `LICENSE.md`.
+License: LGPL-3.0-only WITH LGPL-3.0-linking-exception, see `LICENSE.md`.
