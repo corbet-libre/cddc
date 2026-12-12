@@ -73,4 +73,10 @@ is being used, and nothing needs it yet.
 `#![forbid(unsafe_code)]`; no network; reads one monitor feature; fail-safe is "unreadable", which consumers treat as
 "change nothing".
 
+## Releases
+
+Each release is one static Linux binary, `cddc-v<version>-x86_64-unknown-linux-musl`, with a `SHA256SUMS` file, on the
+forge's release page. It needs no libraries at run time: download it, compare the checksum, and run it (`cddc --version`
+names the release). A release is built from the tagged commit by `.ci/release-build.sh`, only when one is dispatched.
+
 License: LGPL-3.0-only WITH LGPL-3.0-linking-exception, see `LICENSE.md`.

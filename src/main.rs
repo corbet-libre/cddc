@@ -1,4 +1,4 @@
-//! `cddc daemon | read <id> | status`, configured by `--config PATH` or `$CDDC_CONFIG`
+//! `cddc daemon | read <id> | status | --version`, configured by `--config PATH` or `$CDDC_CONFIG`
 //! (default `$XDG_CONFIG_HOME/cddc/config.json`, then `/etc/cddc/config.json`).
 #![forbid(unsafe_code)]
 
@@ -15,7 +15,7 @@ use std::sync::mpsc;
 use std::time::Duration;
 
 fn usage() -> ExitCode {
-    eprintln!("usage: cddc [--config PATH] daemon | read <display-id> | status");
+    eprintln!("usage: cddc [--config PATH] daemon | read <display-id> | status | --version");
     ExitCode::from(2)
 }
 
@@ -47,6 +47,10 @@ fn json_line(id: &str, input: Option<u8>) -> String {
 
 fn main() -> ExitCode {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
+    if matches!(args.first().map(String::as_str), Some("--version" | "-V")) {
+        println!("cddc {}", env!("CARGO_PKG_VERSION"));
+        return ExitCode::SUCCESS;
+    }
     let mut explicit = None;
     if args.first().map(String::as_str) == Some("--config") {
         if args.len() < 2 {
